@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indy Runs</title>
+<meta name="theme-color" content="#14365d">
+<meta name="description" content="Indy Pass ski areas within driving range of your home, with live routing.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="top">
+  <div class="brandwrap"><a class="brand" href="#/">&#9968; Indy Runs</a> <a id="homeName" class="homelink" href="#/setup" title="Change home point"></a></div>
+  <nav>
+    <a href="#/" data-nav="map">Map</a>
+    <a href="#/list" data-nav="list">List</a>
+    <a href="#/plan" data-nav="plan">Trip</a>
+    <a href="#/about" data-nav="about">Info</a>
+  </nav>
+</header>
+<main id="view" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="resorts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
