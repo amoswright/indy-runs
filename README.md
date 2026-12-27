@@ -9,7 +9,7 @@ Local test: `python3 -m http.server 8000` then open http://localhost:8000 (servi
 
 ## Files
 - index.html, styles.css, app.js: the app (vanilla JS, hash routes: #/ (map, the default), #/list, #/setup, #/r/<id>, #/plan, #/about; old #/map links still open the map)
-- resorts.js: the dataset (179 North American alpine areas on the 2026-27 Indy Pass, plus Cape Smokey, NS). Edit freely.
+- resorts.js: the dataset (185 North American alpine areas on the 2026-27 Indy Pass, plus 3 no longer listed). Edit freely.
 - sw.js, manifest.webmanifest, icons/: PWA shell + offline caching of the app itself
 - vendor/: MapLibre GL JS 4.7.1 (BSD-3) vendored so the shell works offline
 
@@ -25,10 +25,11 @@ Local test: `python3 -m http.server 8000` then open http://localhost:8000 (servi
   Many small hills have no Wikipedia image and get a generated profile instead.
 
 ## Data caveats
-- All stats, coordinates, night/park flags and blackout/reservation notes come from each resort's Indy Pass page (indyskipass.com/our-resorts/<slug>), fetched 2026-11-06. `full: false` (11 resorts) means the page lacks acres or average snowfall.
-- Covers every lift-served Indy partner in the US and Canada, including the Allied partner (Mont Ripley), North Cascade Heli (a discount partner, no lifts) and Eagle Point (closed for 2026-27 after fire and flood damage). Cross-country-only centers and international partners are listed below but are not in the app.
+- All stats, coordinates, night/park flags and blackout/reservation notes come from each resort's Indy Pass page (indyskipass.com/our-resorts/<slug>), fetched 2026-11-06 (Le Relais, Mont Blanc, Mont Gleason, Mount Cain, Granite Gorge, Belleayre, Gore and Whiteface: 2026-12-27). `full: false` (13 resorts) means the page lacks acres or average snowfall.
+- Covers every lift-served Indy partner in the US and Canada, including the Allied partners (Mont Ripley, Belleayre, Gore, Whiteface: discounts, not free days), North Cascade Heli (a discount partner, no lifts) and Eagle Point (closed for 2026-27 after fire and flood damage). Cross-country-only centers and international partners are listed below but are not in the app.
 - Cape Smokey (NS) was added by hand and is flagged: it was an Indy partner through 2025-26, but its Indy page has been hidden since about April 2026 and it is not on the 2026-27 list. It has `listed: false`, which shows a "Not on current Indy list" tag.
 - Before routing, drive times are estimated from straight-line distance (15 min + 1.6 min/mi; road miles = 1.3x). Routed times are fetched automatically when a home is set, for resorts within about 900 miles, in batches of 90 (the public OSRM demo caps table requests at 100 coordinates).
+- Hoedown Hill (CO) and Snowstar (IL) were on the roster in November 2026 but gone by 2026-12-27, so they also have `listed: false`. Stoke Mountain (WA) is a partner but is an indoor training center, so it is left out.
 - lat/lon are approximate.
 - `summit`/`base` (ft) come from the Indy pages. A few were in metres or didn't match the listed vertical; those were converted, or base was set to summit minus vertical. 15 resorts have no elevation and use the model's own terrain height for snow.
 - A few Indy-listed snowfall figures look wrong (for example Mont Rigaud 4 in, Sunburst 11 in); those carry a `flag`.

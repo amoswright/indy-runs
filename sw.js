@@ -1,6 +1,6 @@
 /* Service worker: caches the app shell so the list, details and your notes work offline.
    Routing, map tiles and Wikipedia photos need a connection (cross-origin requests are not intercepted). */
-var CACHE = 'indy-runs-v9';
+var CACHE = 'indy-runs-v10';
 var SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'resorts.js', 'manifest.webmanifest',
   'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css', 'icons/icon-192.png', 'icons/icon-512.png'];
 
